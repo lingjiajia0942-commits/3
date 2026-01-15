@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Animated Electrochemical Cells</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f5f8;
+    text-align: center;
+}
+
+h1 {
+    background: #1e90ff;
+    color: white;
+    padding: 15px;
+}
+
+.section {
+    background: white;
+    margin: 20px auto;
+    padding: 20px;
+    width: 90%;
+    border-radius: 10px;
+}
+
+.container {
+    position: relative;
+    height: 200px;
+    margin-top: 20px;
+    border: 2px dashed #aaa;
+    border-radius: 10px;
+}
+
+/* Common boxes */
+.box {
+    width: 120px;
+    height: 80px;
+    background: #1e90ff;
+    color: white;
+    position: absolute;
+    top: 60px;
+    border-radius: 10px;
+    padding-top: 30px;
+    font-weight: bold;
+}
+
+/* Electron */
+.electron {
+    width: 20px;
+    height: 20px;
+    background: red;
+    border-radius: 50%;
+    position: absolute;
+    top: 95px;
+}
+
+/* Galvanic positions */
+#kitchen { left: 20px; }
+#table { right: 20px; }
+
+/* Electrolytic positions */
+#mall { left: 20px; }
+#house { right: 20px; }
+
+.battery {
+    position: absolute;
+    top: 10px;
+    left: 45%;
+    background: orange;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>⚡ Animated Electrochemical Cells ⚡</h1>
+
+<!-- GALVANIC CELL -->
+<div class="section">
+<h2>Galvanic Cell (Restaurant Analogy)</h2>
+<p>Kitchen (Anode) → Waiters (Electrons) → Dining Tables (Cathode)</p>
+
+<div class="container">
+    <div class="box" id="kitchen">Kitchen<br>(Anode)</div>
+    <div class="box" id="table">Dining Table<br>(Cathode)</div>
+    <div class="electron" id="electron1"></div>
+</div>
+</div>
+
+<!-- ELECTROLYTIC CELL -->
+<div class="section">
+<h2>Electrolytic Cell (Traffic Analogy)</h2>
+<p>Mall (Anode) → Roads (Wire) → House (Cathode)</p>
+
+<div class="container">
+    <div class="battery">🚦 Traffic Police<br>(Battery)</div>
+    <div class="box" id="mall">Mall<br>(Anode)</div>
+    <div class="box" id="house">House<br>(Cathode)</div>
+    <div class="electron" id="electron2"></div>
+</div>
+</div>
+
+<script>
+// Galvanic animation
+let e1 = document.getElementById("electron1");
+let x1 = 160;
+setInterval(() => {
+    x1 += 2;
+    if (x1 > window.innerWidth - 350) x1 = 160;
+    e1.style.left = x1 + "px";
+}, 20);
+
+// Electrolytic animation
+let e2 = document.getElementById("electron2");
+let x2 = 160;
+setInterval(() => {
+    x2 += 2;
+    if (x2 > window.innerWidth - 350) x2 = 160;
+    e2.style.left = x2 + "px";
+}, 20);
+</script>
+
+</body>
+</html>
